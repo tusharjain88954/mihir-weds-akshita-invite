@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mihir weds Akshita</title>
-<script>(function(){var VER='20261219130445';if(location.protocol.indexOf('http')!==0)return;function chk(){try{fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(v){v=(v||'').trim();if(!v||v===VER)return;var u=new URL(location.href);if(u.searchParams.get('v')===v)return;u.searchParams.set('v',v);location.replace(u.toString())}).catch(function(){})}catch(e){}}chk();document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()})})();</script>
+<script>(function(){var VER='20261219130704';if(location.protocol.indexOf('http')!==0)return;function chk(){try{fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(v){v=(v||'').trim();if(!v||v===VER)return;var u=new URL(location.href);if(u.searchParams.get('v')===v)return;u.searchParams.set('v',v);location.replace(u.toString())}).catch(function(){})}catch(e){}}chk();document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()})})();</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700&family=Kalam:wght@400;700&family=Noto+Sans+Kannada:wght@600&display=swap" rel="stylesheet">
 <style>
@@ -755,12 +755,14 @@ document.getElementById('fam').innerHTML=FAM.map(g=>`<section class="fg"><div cl
  const MSG='Jai Jinendra🙏\n\nThe Jain family warmly invites you and your loved ones 💌\nGet ready—Mihir & Akshita\'s Baraat Express is about to roll out on 2nd February 2027! 🚂\n\nAapke bina yeh safar adhoora hai 🎟️\nCard kholiye, andar ek chhota sa surprise sirf aapke liye hai 🎁👇\n'+SITE;
 const doShare=async()=>{try{await navigator.share({files:[cardFile],title:'Mihir weds Akshita',text:MSG});return true}catch(e){return e&&e.name==='AbortError'}};
  const openModal=()=>{shimg.src=cardURL;shdl.href=cardURL;shsh.hidden=!canShareFile(cardFile);shm.hidden=false};
- const onClick=async ev=>{const b=ev.currentTarget;
+ const toast=t=>{let e=document.getElementById('shtoast');if(!e){e=document.createElement('div');e.id='shtoast';e.setAttribute('role','status');e.style.cssText='position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:90;background:#24364a;color:#fff;font:600 15px Nunito,sans-serif;padding:12px 18px;border-radius:16px;box-shadow:0 14px 30px -12px #0006;max-width:88vw;text-align:center;transition:opacity .3s';document.body.append(e)}e.textContent=t;e.style.opacity=1;clearTimeout(e._t);e._t=setTimeout(()=>e.style.opacity=0,4500)};
+ const copyMsg=()=>{try{navigator.clipboard.writeText(MSG).then(()=>toast('✓ Message copied! If it doesn\'t appear with the image, just paste it in the chat.')).catch(()=>{})}catch(e){}};
+ const onClick=async ev=>{const b=ev.currentTarget;copyMsg();
   if(cardFile&&canShareFile(cardFile)){if(await doShare())return;openModal();return}
   b.classList.add('busy');b.disabled=true;await ensure();b.classList.remove('busy');b.disabled=false;
   if(!cardFile)return;openModal()};
  document.querySelectorAll('.share-img').forEach(b=>b.addEventListener('click',onClick));
- shsh.addEventListener('click',async()=>{if(await doShare())shm.hidden=true});
+ shsh.addEventListener('click',async()=>{copyMsg();if(await doShare())shm.hidden=true});
  document.getElementById('shcp').addEventListener('click',async e=>{const t=e.currentTarget;try{await navigator.clipboard.writeText(MSG);t.textContent='Copied! ✓'}catch(x){t.textContent='Copy failed'}setTimeout(()=>t.textContent='Copy message',2000)});
  document.getElementById('shx').addEventListener('click',()=>shm.hidden=true);
  shm.addEventListener('click',e=>{if(e.target===shm)shm.hidden=true});
