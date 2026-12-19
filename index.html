@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mihir weds Akshita</title>
-<script>(function(){var VER='20261219130704';if(location.protocol.indexOf('http')!==0)return;function chk(){try{fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(v){v=(v||'').trim();if(!v||v===VER)return;var u=new URL(location.href);if(u.searchParams.get('v')===v)return;u.searchParams.set('v',v);location.replace(u.toString())}).catch(function(){})}catch(e){}}chk();document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()})})();</script>
+<script>(function(){var VER='20261219131013';if(location.protocol.indexOf('http')!==0)return;function chk(){try{fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(v){v=(v||'').trim();if(!v||v===VER)return;var u=new URL(location.href);if(u.searchParams.get('v')===v)return;u.searchParams.set('v',v);location.replace(u.toString())}).catch(function(){})}catch(e){}}chk();document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()})})();</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700&family=Kalam:wght@400;700&family=Noto+Sans+Kannada:wght@600&display=swap" rel="stylesheet">
 <style>
@@ -787,10 +787,10 @@ const doShare=async()=>{try{await navigator.share({files:[cardFile],title:'Mihir
  st.addEventListener('pointerup',end);st.addEventListener('pointercancel',end);
  lay()}}
 {const c=document.getElementById('upicp');if(c)c.addEventListener('click',async()=>{try{await navigator.clipboard.writeText('jain88954-4@okicici');c.textContent='Copied! ✓'}catch(e){c.textContent='jain88954-4@okicici'}setTimeout(()=>c.textContent='Copy UPI ID',2500)})}
-{const NS='tusharjain88954-mwa2027',KEY='unique-views',API='https://abacus.jasoncameron.dev';
+{const NS='tusharjain88954-mwa2027',KEY='invite-unique-views',API='https://abacus.jasoncameron.dev';
  const live=/github\.io$/.test(location.hostname);
- let seen=false;try{seen=localStorage.getItem('mwa_seen')==='1'}catch(e){try{seen=sessionStorage.getItem('mwa_seen')==='1'}catch(e2){}}
- const mark=()=>{try{localStorage.setItem('mwa_seen','1')}catch(e){try{sessionStorage.setItem('mwa_seen','1')}catch(e2){}}};
+ let seen=false;try{seen=localStorage.getItem('mwa_seen_invite')==='1'}catch(e){try{seen=sessionStorage.getItem('mwa_seen_invite')==='1'}catch(e2){}}
+ const mark=()=>{try{localStorage.setItem('mwa_seen_invite','1')}catch(e){try{sessionStorage.setItem('mwa_seen_invite','1')}catch(e2){}}};
  const url=`${API}/${live&&!seen?'hit':'get'}/${NS}/${KEY}`;
  const show=n=>{if(typeof n!=='number'||n<1)return;const el=document.getElementById('vcount'),box=document.getElementById('views');document.getElementById('vlabel').textContent=n===1?'family has opened this invite':'families have opened this invite';box.hidden=false;let c=0;const st=Math.max(1,Math.ceil(n/40)),t=setInterval(()=>{c=Math.min(n,c+st);el.textContent=c.toLocaleString('en-IN');if(c>=n)clearInterval(t)},30)};
  fetch(url,{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{if(d){if(live&&!seen)mark();show(d.value)}}).catch(()=>{});
