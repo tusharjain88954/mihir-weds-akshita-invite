@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mihir weds Akshita</title>
-<script>(function(){var VER='20261220234136';if(location.protocol.indexOf('http')!==0)return;function chk(){try{fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(v){v=(v||'').trim();if(!v||v===VER)return;var u=new URL(location.href);if(u.searchParams.get('v')===v)return;u.searchParams.set('v',v);location.replace(u.toString())}).catch(function(){})}catch(e){}}chk();document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()})})();</script>
+<script>(function(){var VER='20261220234556';if(location.protocol.indexOf('http')!==0)return;function chk(){try{fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(v){v=(v||'').trim();if(!v||v===VER)return;var u=new URL(location.href);if(u.searchParams.get('v')===v)return;u.searchParams.set('v',v);location.replace(u.toString())}).catch(function(){})}catch(e){}}chk();document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()})})();</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700&family=Kalam:wght@400;700&family=Noto+Sans+Kannada:wght@600&display=swap" rel="stylesheet">
 <style>
@@ -379,7 +379,7 @@ h1,h2,h3{font-family:Fredoka,sans-serif;font-weight:600;line-height:1.08;text-wr
  <div class="c rv"><span class="tag"><i></i>Final destination</span><h2 class="ttl">Chaudhary Ki Haveli</h2><div class="sub">Jalpura, Bhind (M.P.)</div></div>
  <div class="vw rv">
   <div class="vstack" id="vstack" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Venue photos, swipe or use the arrows"><figure class="vcard"><img src="haveli.jpg" alt="Chaudhary Ki Haveli, red sandstone palace with lawns in front" style="object-position:50% 50%" loading="eager" draggable="false"><figcaption>Platform no. 1</figcaption></figure><figure class="vcard"><img src="venue-2.jpg" alt="Chaudhary Ki Haveli lit up in orange at night" style="object-position:50% 50%" loading="eager" draggable="false"><figcaption>Platform no. 2</figcaption></figure><figure class="vcard"><img src="venue-3.jpg" alt="White and gold pavilion with domes on the lawns" style="object-position:50% 55%" loading="eager" draggable="false"><figcaption>Platform no. 3</figcaption></figure><figure class="vcard"><img src="venue-4.jpg" alt="Blue swimming pool with palm trees" style="object-position:50% 72%" loading="lazy" draggable="false"><figcaption>Platform no. 4</figcaption></figure><figure class="vcard"><img src="venue-5.jpg" alt="Guest building and tiled courtyard" style="object-position:50% 45%" loading="lazy" draggable="false"><figcaption>Platform no. 5</figcaption></figure><figure class="vcard"><img src="venue-6.jpg" alt="Carved mandap with red and gold chairs inside the hall" style="object-position:50% 62%" loading="lazy" draggable="false"><figcaption>Platform no. 6</figcaption></figure><button class="vnav prev" type="button" aria-label="Previous photo">&#8249;</button><button class="vnav next" type="button" aria-label="Next photo">&#8250;</button><div class="vcount" aria-live="polite">1 / 6</div></div>
-  <div class="vinfo"><span class="pl">ARRIVAL · 2 FEB · 12:00</span><h3>Baraat arrives at noon</h3><p>Chaudhary Ki Haveli, Jalpura, Bhind (M.P.). Reception from 7 PM the same evening. Address for the home functions on 31 Jan and 1 Feb coming soon.</p><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Chaudhary+Ki+Haveli+Jalpura+Bhind">Get directions</a></div>
+  <div class="vinfo"><span class="pl">ARRIVAL · 2 FEB · 12:00</span><h3>Baraat arrives at noon</h3><p>Chaudhary Ki Haveli, Jalpura, Bhind (M.P.). Reception from 7 PM the same evening.</p><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Chaudhary+Ki+Haveli+Jalpura+Bhind">Get directions</a></div>
  </div>
 </div></section>
 
@@ -912,7 +912,7 @@ const M=(()=>{let ctx,mast,au,on=false,mode='',si=0,nt=0,ni=0,dt=0,di=0,bt=0,bi=
   while(bt<ah){const i=cfg.ch[bi];pad(i,bt,cfg.bar*B);for(let k=0;k<cfg.bar;k+=cfg.bstep)bass(i,bt+k*B,B*cfg.bstep*.9);bt+=cfg.bar*B;bi=(bi+1)%cfg.ch.length}
   if(cfg.beat)while(dt<ah){hit(cfg.beat[di],dt);dt+=B/4;di=(di+1)%cfg.beat.length}}
  function fill(){if(!ctx)return;const t=ctx.currentTime+.02;for(let i=0;i<12;i++)hit(i%3?'n':'D',t+i*.07)}
- function play(i,fail){si=i;if(au)au.pause();const x=new Audio(SONGS[i].f);x.loop=true;au=x;x.play().then(()=>{mode='song';document.dispatchEvent(new Event('songon'))}).catch(()=>{if(au===x)au=null;fail&&fail()})}
+ function play(i,fail){si=i;if(au)au.pause();const x=new Audio(SONGS[i].f);x.loop=true;au=x;x.play().then(()=>{mode='song';document.dispatchEvent(new Event('songon'))}).catch(e=>{if(au===x)au=null;if(e&&e.name==='NotAllowedError'){const ev=['pointerup','touchend','click','keydown'],r=()=>{ev.forEach(t=>removeEventListener(t,r,true));if(!mode&&on){try{ctx.resume()}catch(_){}play(i,fail)}};ev.forEach(t=>addEventListener(t,r,true));return}fail&&fail()})}
  function start(){ctx=new(window.AudioContext||window.webkitAudioContext)();const t=ctx.currentTime;mast=ctx.createGain();mast.gain.setValueAtTime(0,t);mast.gain.linearRampToValueAtTime(.85,t+1.5);
   const cp=ctx.createDynamicsCompressor(),dl=ctx.createDelay(),fb=ctx.createGain(),wet=ctx.createGain();dl.delayTime.value=cfg.echo;fb.gain.value=.3;wet.gain.value=.26;mast.connect(cp);mast.connect(dl);dl.connect(fb).connect(dl);dl.connect(wet).connect(cp);cp.connect(ctx.destination);
   if(cfg.horn)[0,.2,.4].forEach((d,i)=>{const g=ctx.createGain();g.connect(mast);env(g,t+d,.03,.07,.35,.2);osc('sawtooth',[330,392,523][i],t+d,.35,g)});
@@ -941,8 +941,8 @@ const board=withSound=>{if(boardedNow)return;boardedNow=true;tk.classList.add('b
  {let touched=false;const off=()=>{touched=true};['wheel','touchstart','keydown'].forEach(t=>addEventListener(t,off,{once:true,passive:true}));
   setTimeout(()=>{if(touched||scrollY>10)return;scrollTo({top:Math.round(innerHeight*.14),behavior:'smooth'});setTimeout(()=>{if(!touched&&scrollY<innerHeight*.2)scrollTo({top:0,behavior:'smooth'})},700)},3200);}
  if(!withSound){setTimeout(()=>{if(!M.on)mh.hidden=false},1500);
-  const go=e=>{if(e.target.closest&&e.target.closest('#mt'))return;if(!M.on){try{M.start()}catch(err){}ico()}mh.hidden=true;['pointerdown','keydown'].forEach(t=>removeEventListener(t,go,true))};
-  ['pointerdown','keydown'].forEach(t=>addEventListener(t,go,true));
+  const go=e=>{if(e.target.closest&&e.target.closest('#mt'))return;if(!M.on){try{M.start()}catch(err){}ico()}mh.hidden=true;['pointerup','keydown'].forEach(t=>removeEventListener(t,go,true))};
+  ['pointerup','keydown'].forEach(t=>addEventListener(t,go,true));
   mt.addEventListener('click',()=>{mh.hidden=true},{once:true});}
 };
 tk.addEventListener('click',()=>board(true));
