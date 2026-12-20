@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mihir weds Akshita</title>
-<script>(function(){var VER='20261220174208';if(location.protocol.indexOf('http')!==0)return;function chk(){try{fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(v){v=(v||'').trim();if(!v||v===VER)return;var u=new URL(location.href);if(u.searchParams.get('v')===v)return;u.searchParams.set('v',v);location.replace(u.toString())}).catch(function(){})}catch(e){}}chk();document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()})})();</script>
+<script>(function(){var VER='20261220234136';if(location.protocol.indexOf('http')!==0)return;function chk(){try{fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(v){v=(v||'').trim();if(!v||v===VER)return;var u=new URL(location.href);if(u.searchParams.get('v')===v)return;u.searchParams.set('v',v);location.replace(u.toString())}).catch(function(){})}catch(e){}}chk();document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()})})();</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700&family=Kalam:wght@400;700&family=Noto+Sans+Kannada:wght@600&display=swap" rel="stylesheet">
 <style>
@@ -157,8 +157,12 @@ h1,h2,h3{font-family:Fredoka,sans-serif;font-weight:600;line-height:1.08;text-wr
 @keyframes puff{0%{opacity:.9;transform:translate(0,0) scale(.6)}100%{opacity:0;transform:translate(-10px,-34px) scale(2.2)}}
 .birds{position:absolute;top:28%;left:-60px;width:60px;animation:fly 26s linear infinite}
 @keyframes fly{to{transform:translateX(calc(100vw + 120px)) translateY(-40px)}}
-.hint{position:absolute;left:50%;bottom:5%;transform:translateX(-50%);font:600 14px Fredoka;color:var(--ink);background:#ffffffcc;padding:6px 16px;border-radius:30px;animation:nudge 1.8s ease-in-out infinite}
-@keyframes nudge{50%{transform:translate(-50%,6px)}}
+.hint{position:absolute;left:50%;bottom:4.5%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;font:600 15px Fredoka;color:var(--ink);background:#fff;padding:8px 22px 7px;border-radius:30px;box-shadow:0 6px 18px #2b344a2e;animation:nudge 1.5s ease-in-out infinite;transition:opacity .3s;pointer-events:none;white-space:nowrap}
+.hint .chv{display:flex;flex-direction:column;align-items:center;margin-top:2px}
+.hint .chv i{display:block;width:11px;height:11px;border-right:2.5px solid #e07b5f;border-bottom:2.5px solid #e07b5f;transform:rotate(45deg);margin-top:-5px;animation:chv 1.5s ease-in-out infinite}
+.hint .chv i:nth-child(2){animation-delay:.2s}
+@keyframes chv{0%,100%{opacity:.15}45%{opacity:1}}
+@keyframes nudge{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,14px)}}
 @media(max-width:600px){#hero{--rb:30%}.htxt{top:6%}.city{font-size:12px}.sky-l,.sky-r{width:40vw}.sky-l{left:-7%}.sky-r{right:-7%}.hav{width:50vw}.t1 h1{font-size:36px}.t2 h1{font-size:60px}.tr{width:44vw}.hills{height:42%}.sun{right:6%;top:40%;width:90px}}
 </style>
 <section id="hero">
@@ -186,7 +190,7 @@ h1,h2,h3{font-family:Fredoka,sans-serif;font-weight:600;line-height:1.08;text-wr
   <div class="rail"></div>
   <div class="tr l" id="trl"><span class="lb">Dulhe ki gaadi · BLR</span><span class="puff"></span><svg viewBox="0 0 280 72"><use href="#train"/></svg></div>
   <div class="tr r" id="trr"><span class="lb">Dulhan ki gaadi · ETW</span><span class="puff"></span><svg viewBox="0 0 280 72"><use href="#train"/></svg></div>
-  <div class="hint" id="hint">Scroll ↓</div>
+  <div class="hint" id="hint"><span>Scroll karein</span><span class="chv"><i></i><i></i></span></div>
  </div>
 </section>
 
@@ -934,6 +938,8 @@ const board=withSound=>{if(boardedNow)return;boardedNow=true;tk.classList.add('b
  mt.style.display='grid';document.getElementById('shb').style.display='grid';{const ig=document.getElementById('igb');if(ig&&!ig.hidden)ig.style.display='grid';}ico();
  setTimeout(()=>burst(innerWidth/2,innerHeight/2,40,PET),250);setTimeout(()=>tk.classList.add('away'),1300);
  setTimeout(()=>{gateEl.classList.add('gone');root.style.overflow=''},2000);
+ {let touched=false;const off=()=>{touched=true};['wheel','touchstart','keydown'].forEach(t=>addEventListener(t,off,{once:true,passive:true}));
+  setTimeout(()=>{if(touched||scrollY>10)return;scrollTo({top:Math.round(innerHeight*.14),behavior:'smooth'});setTimeout(()=>{if(!touched&&scrollY<innerHeight*.2)scrollTo({top:0,behavior:'smooth'})},700)},3200);}
  if(!withSound){setTimeout(()=>{if(!M.on)mh.hidden=false},1500);
   const go=e=>{if(e.target.closest&&e.target.closest('#mt'))return;if(!M.on){try{M.start()}catch(err){}ico()}mh.hidden=true;['pointerdown','keydown'].forEach(t=>removeEventListener(t,go,true))};
   ['pointerdown','keydown'].forEach(t=>addEventListener(t,go,true));
