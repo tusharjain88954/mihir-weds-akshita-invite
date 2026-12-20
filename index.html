@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mihir weds Akshita</title>
-<script>(function(){var VER='20261220150503';if(location.protocol.indexOf('http')!==0)return;function chk(){try{fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(v){v=(v||'').trim();if(!v||v===VER)return;var u=new URL(location.href);if(u.searchParams.get('v')===v)return;u.searchParams.set('v',v);location.replace(u.toString())}).catch(function(){})}catch(e){}}chk();document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()})})();</script>
+<script>(function(){var VER='20261220150721';if(location.protocol.indexOf('http')!==0)return;function chk(){try{fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(v){v=(v||'').trim();if(!v||v===VER)return;var u=new URL(location.href);if(u.searchParams.get('v')===v)return;u.searchParams.set('v',v);location.replace(u.toString())}).catch(function(){})}catch(e){}}chk();document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()})})();</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700&family=Kalam:wght@400;700&family=Noto+Sans+Kannada:wght@600&display=swap" rel="stylesheet">
 <style>
@@ -806,10 +806,11 @@ const doShare=async(f=cardFile,t=MSG)=>{try{await navigator.share({files:[f],tit
      if(m==='toran'||m==='confetti'||m==='marigolds'){c.strokeStyle='#c98a2e';c.lineWidth=4;c.beginPath();c.moveTo(0,40);for(let x=0;x<W;x+=180)c.quadraticCurveTo(x+90,96,x+180,40);c.stroke();
       for(let x=0;x<=W;x+=180){for(let k=0;k<3;k++)mg(c,x,46+k*34,20-k*2.5,k%2?YEc:ORc);leaf(c,x-6,148,1.9,40,'#6aa864');leaf(c,x+6,148,1.25,40,'#6aa864')}
       for(let x=90;x<W;x+=180)mg(c,x,74,19,YEc)}
-     if(m==='lights'){c.strokeStyle='#3a2f2a';c.lineWidth=2;c.beginPath();c.moveTo(-20,60);c.quadraticCurveTo(W/2,230,W+20,60);c.stroke();
-      for(let i=0;i<=16;i++){const t=i/16,x=-20+t*(W+40),y=60+(1-(2*t-1)**2)*85;glow(c,x,y+16,54,'rgba(255,214,120,1)',.55);c.fillStyle='#fff3c4';c.beginPath();c.arc(x,y+16,9,0,7);c.fill()}}
+     if(m==='lights'){/* curtain lights down the two edges, clear of the faces */
+      [[26,0],[70,1],[W-70,1],[W-26,0]].forEach(([x0,k])=>{const len=k?520:760;c.strokeStyle='rgba(58,47,42,.55)';c.lineWidth=1.6;c.beginPath();c.moveTo(x0,0);for(let y=0;y<=len;y+=20)c.lineTo(x0+Math.sin(y/60+k)*6,y);c.stroke();
+       for(let y=24;y<=len;y+=46){const x=x0+Math.sin(y/60+k)*6;glow(c,x,y,34,'rgba(255,214,120,1)',.5);c.fillStyle='#fff3c4';c.beginPath();c.arc(x,y,6.5,0,7);c.fill()}})}
      return}
-    if(m==='petals'||m==='confetti'){for(let i=0;i<(m==='confetti'?70:46);i++){const x=R()*W,y=R()*H;if(y>1120&&y<1740&&x>120&&x<960)continue;c.save();c.translate(x,y);c.rotate(R()*6.28);c.globalAlpha=.85;
+    if(m==='petals'||m==='confetti'){for(let i=0;i<(m==='confetti'?70:46);i++){const x=R()*W,y=R()*H;if(x>150&&x<930&&y<1740)continue;c.save();c.translate(x,y);c.rotate(R()*6.28);c.globalAlpha=.85;
       if(m==='petals'){c.fillStyle=R()<.5?T.acc:'#f9b3c0';c.beginPath();c.ellipse(0,0,10+R()*6,18+R()*8,0,0,7);c.fill()}else{c.fillStyle=['#e8836b','#f5c451','#9d8fd6','#6fa8d6','#e48aa0'][i%5];c.fillRect(-7,-12,14,24)}c.restore();c.globalAlpha=1}}
     if(m==='marigolds'||m==='toran'){[[60,1240,34],[1020,1280,30],[110,1830,28],[970,1820,34],[40,1560,24],[1046,1600,22]].forEach(([x,y,r],i)=>mg(c,x,y,r,i%2?YEc:ORc))}
     if(m==='mandala'){const cx=W/2,cy=1270;c.save();c.globalAlpha=.32;c.strokeStyle=T.acc;c.lineWidth=3;[170,230,290].forEach((r,k)=>{c.beginPath();c.arc(cx,cy,r,0,7);c.stroke();const n=12+k*6;for(let i=0;i<n;i++){const a=i/n*6.283;c.save();c.translate(cx+Math.cos(a)*r,cy+Math.sin(a)*r);c.rotate(a);c.beginPath();c.ellipse(0,0,22-k*3,9,0,0,7);c.stroke();c.restore()}});c.restore()}
