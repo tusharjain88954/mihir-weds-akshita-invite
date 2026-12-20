@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mihir weds Akshita</title>
-<script>(function(){var VER='20261220153240';if(location.protocol.indexOf('http')!==0)return;function chk(){try{fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(v){v=(v||'').trim();if(!v||v===VER)return;var u=new URL(location.href);if(u.searchParams.get('v')===v)return;u.searchParams.set('v',v);location.replace(u.toString())}).catch(function(){})}catch(e){}}chk();document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()})})();</script>
+<script>(function(){var VER='20261220174208';if(location.protocol.indexOf('http')!==0)return;function chk(){try{fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(v){v=(v||'').trim();if(!v||v===VER)return;var u=new URL(location.href);if(u.searchParams.get('v')===v)return;u.searchParams.set('v',v);location.replace(u.toString())}).catch(function(){})}catch(e){}}chk();document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()})})();</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700&family=Kalam:wght@400;700&family=Noto+Sans+Kannada:wght@600&display=swap" rel="stylesheet">
 <style>
@@ -940,6 +940,8 @@ const board=withSound=>{if(boardedNow)return;boardedNow=true;tk.classList.add('b
   mt.addEventListener('click',()=>{mh.hidden=true},{once:true});}
 };
 tk.addEventListener('click',()=>board(true));
+// nobody tapped or scrolled: board by itself after 5 s and roll gently into the invite
+if(!gateEl.classList.contains('gone'))setTimeout(()=>{if(boardedNow)return;board(false);setTimeout(()=>{if(scrollY<40)scrollTo({top:Math.round(innerHeight*0.85),behavior:'smooth'})},2200)},5000);
 let gest=0,lastG=0,ty=null;
 const bump=()=>{if(boardedNow)return;const n=Date.now();if(n-lastG>450){gest++;lastG=n;if(gest>=1)board(false)}};
 gateEl.addEventListener('wheel',bump,{passive:true});
