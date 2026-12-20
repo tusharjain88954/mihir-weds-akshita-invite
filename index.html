@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mihir weds Akshita</title>
-<script>(function(){var VER='20261219131013';if(location.protocol.indexOf('http')!==0)return;function chk(){try{fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(v){v=(v||'').trim();if(!v||v===VER)return;var u=new URL(location.href);if(u.searchParams.get('v')===v)return;u.searchParams.set('v',v);location.replace(u.toString())}).catch(function(){})}catch(e){}}chk();document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()})})();</script>
+<script>(function(){var VER='20261220144728';if(location.protocol.indexOf('http')!==0)return;function chk(){try{fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(v){v=(v||'').trim();if(!v||v===VER)return;var u=new URL(location.href);if(u.searchParams.get('v')===v)return;u.searchParams.set('v',v);location.replace(u.toString())}).catch(function(){})}catch(e){}}chk();document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()})})();</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700&family=Kalam:wght@400;700&family=Noto+Sans+Kannada:wght@600&display=swap" rel="stylesheet">
 <style>
@@ -242,7 +242,7 @@ h1,h2,h3{font-family:Fredoka,sans-serif;font-weight:600;line-height:1.08;text-wr
   <div class="big">02<span>.</span>02<span>.</span>2027</div>
   <div class="day">Tuesday · the Baraat departs at 12 noon</div>
   <div class="flaps" id="cd"></div>
-  <div class="dbtns"><a class="btn" id="cal" target="_blank" rel="noopener" href="#">Book your calendar</a></div>
+  <div class="dbtns"><a class="btn" id="cal" target="_blank" rel="noopener" href="#">Book your calendar</a><button class="btn l cdshare" type="button" hidden>📸 Share countdown</button></div>
  </div>
 </div></section>
 
@@ -487,7 +487,7 @@ footer .kids{font-size:16px;color:var(--soft)}
   <div id="fam"></div>
  </div>
  </div>
- <div class="fb"><button class="btn" id="bless">Shower blessings</button><button class="btn l" id="dhol">Dhol bajao!</button></div>
+ <div class="fb"><button class="btn" id="bless">Shower blessings</button><button class="btn l" id="dhol">Dhol bajao!</button><button class="btn l cdshare" type="button" hidden>📸 Share countdown</button></div>
  <div class="ask">
   <h3>Koi sawaal hai?</h3>
   <p>Travel, stay, timings or anything else, just ask us on WhatsApp.</p>
@@ -753,19 +753,99 @@ document.getElementById('fam').innerHTML=FAM.map(g=>`<section class="fg"><div cl
  const shm=document.getElementById('shm'),shimg=document.getElementById('shimg'),shdl=document.getElementById('shdl'),shsh=document.getElementById('shsh');
  const canShareFile=f=>{try{return !!(f&&navigator.canShare&&navigator.canShare({files:[f]}))}catch(e){return false}};
  const MSG='Jai Jinendra🙏\n\nThe Jain family warmly invites you and your loved ones 💌\nGet ready—Mihir & Akshita\'s Baraat Express is about to roll out on 2nd February 2027! 🚂\n\nAapke bina yeh safar adhoora hai 🎟️\nCard kholiye, andar ek chhota sa surprise sirf aapke liye hai 🎁👇\n'+SITE;
-const doShare=async()=>{try{await navigator.share({files:[cardFile],title:'Mihir weds Akshita',text:MSG});return true}catch(e){return e&&e.name==='AbortError'}};
- const openModal=()=>{shimg.src=cardURL;shdl.href=cardURL;shsh.hidden=!canShareFile(cardFile);shm.hidden=false};
+const doShare=async(f=cardFile,t=MSG)=>{try{await navigator.share({files:[f],title:'Mihir weds Akshita',text:t});return true}catch(e){return e&&e.name==='AbortError'}};
+ let mFile=null,mText=MSG;
+ const openModal=(u=cardURL,f=cardFile,t=MSG)=>{mFile=f;mText=t;shimg.src=u;shdl.href=u;if(f)shdl.download=f.name;shsh.hidden=!canShareFile(f);shm.hidden=false};
  const toast=t=>{let e=document.getElementById('shtoast');if(!e){e=document.createElement('div');e.id='shtoast';e.setAttribute('role','status');e.style.cssText='position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:90;background:#24364a;color:#fff;font:600 15px Nunito,sans-serif;padding:12px 18px;border-radius:16px;box-shadow:0 14px 30px -12px #0006;max-width:88vw;text-align:center;transition:opacity .3s';document.body.append(e)}e.textContent=t;e.style.opacity=1;clearTimeout(e._t);e._t=setTimeout(()=>e.style.opacity=0,4500)};
- const copyMsg=()=>{try{navigator.clipboard.writeText(MSG).then(()=>toast('✓ Message copied! If it doesn\'t appear with the image, just paste it in the chat.')).catch(()=>{})}catch(e){}};
+ const copyMsg=(m=MSG)=>{try{navigator.clipboard.writeText(m).then(()=>toast('✓ Message copied! If it doesn\'t appear with the image, just paste it in the chat.')).catch(()=>{})}catch(e){}};
  const onClick=async ev=>{const b=ev.currentTarget;copyMsg();
   if(cardFile&&canShareFile(cardFile)){if(await doShare())return;openModal();return}
   b.classList.add('busy');b.disabled=true;await ensure();b.classList.remove('busy');b.disabled=false;
   if(!cardFile)return;openModal()};
  document.querySelectorAll('.share-img').forEach(b=>b.addEventListener('click',onClick));
- shsh.addEventListener('click',async()=>{copyMsg();if(await doShare())shm.hidden=true});
- document.getElementById('shcp').addEventListener('click',async e=>{const t=e.currentTarget;try{await navigator.clipboard.writeText(MSG);t.textContent='Copied! ✓'}catch(x){t.textContent='Copy failed'}setTimeout(()=>t.textContent='Copy message',2000)});
+ shsh.addEventListener('click',async()=>{copyMsg(mText);if(await doShare(mFile||cardFile,mText))shm.hidden=true});
+ document.getElementById('shcp').addEventListener('click',async e=>{const t=e.currentTarget;try{await navigator.clipboard.writeText(mText);t.textContent='Copied! ✓'}catch(x){t.textContent='Copy failed'}setTimeout(()=>t.textContent='Copy message',2000)});
  document.getElementById('shx').addEventListener('click',()=>shm.hidden=true);
  shm.addEventListener('click',e=>{if(e.target===shm)shm.hidden=true});
+ /* ---- "N days to go" story image: shows from 10 days before the wedding, a new theme each day ---- */
+ {
+  const WED=Date.UTC(2027,1,2), dayIST=t=>Math.floor((t+19800000)/864e5);
+  const qp=new URLSearchParams(location.search).get('cd');
+  const N=qp!==null&&/^\d+$/.test(qp)?Math.min(10,+qp):dayIST(WED)-dayIST(Date.now());
+  const btns=[...document.querySelectorAll('.cdshare')];
+  if(N>=0&&N<=10&&btns.length){
+   const T={
+    10:{g:['#fff3e0','#ffd2a1'],ink:'#5a2d0c',acc:'#e8836b',m:'toran',line:'Countdown shuru ho gaya!'},
+    9:{g:['#f3ecff','#cdbdf3'],ink:'#2e2550',acc:'#8f7fd0',m:'lights',line:'Dil ki dhadkan tez ho rahi hai'},
+    8:{g:['#fff1f1','#f7c4ca'],ink:'#5c1f2b',acc:'#e07a92',m:'petals',line:'Pyaar ki khushboo hawa mein hai'},
+    7:{g:['#fff8d8','#ffd55c'],ink:'#5a3a00',acc:'#ee8a1f',m:'marigolds',line:'Bas ek hafta aur!'},
+    6:{g:['#7c2230','#45101a'],ink:'#ffeccb',acc:'#e6b45c',m:'mandala',line:'Shaahi tayyariyan zor-shor se'},
+    5:{g:['#f1f7e6','#bcd69c'],ink:'#26421d',acc:'#5f9e58',m:'leaves',line:'Mehendi ka rang gehra ho raha hai'},
+    4:{g:['#fff4ef','#ffc7b4'],ink:'#5a2a22',acc:'#e8836b',m:'hearts',line:'Bas kuch din, phir zindagi bhar ka saath'},
+    3:{g:['#e6f3fb','#a9d2ee'],ink:'#1f3a52',acc:'#8f7fd0',m:'train',line:'Baraat Express platform pe aa gayi!'},
+    2:{g:['#232a5c','#10132f'],ink:'#fff2d6',acc:'#f5c451',m:'stars',line:'Do raatein, aur phir sapna sach'},
+    1:{g:['#b52231','#6c0e18'],ink:'#fff0d0',acc:'#f5c451',m:'diyas',line:'Kal hai shaadi!'},
+    0:{g:['#fff4d6','#f7b844'],ink:'#5a2d0c',acc:'#d9621a',m:'confetti',line:'Aaj hai shaadi!'}}[N];
+   const label=N===0?'📸 Share: Aaj hai shaadi!':'📸 Share "'+N+(N===1?' day':' days')+' to go"';
+   btns.forEach(b=>{b.textContent=label;b.hidden=false});
+   let cdFile=null,cdURL=null,cdMaking=null;
+   const CDMSG=(N===0?'Aaj hai shaadi! 🎉':N+(N===1?' day':' days')+' to go! 🚂')+' Mihir & Akshita · 02.02.2027\n'+SITE;
+   const R=(s=>()=>(s=(s*16807)%2147483647)/2147483647)(N*97+13);
+   const ORc=['#f39a2b','#f7b844','#d9741a'],YEc=['#f8c93f','#fbdc6a','#e5a51d'];
+   const mg=(c,x,y,r,col)=>{c.fillStyle=col[0];for(let i=0;i<12;i++){const a=i/12*6.283;c.beginPath();c.arc(x+Math.cos(a)*r*.6,y+Math.sin(a)*r*.6,r*.42,0,7);c.fill()}c.fillStyle=col[1];c.beginPath();c.arc(x,y,r*.36,0,7);c.fill();c.fillStyle=col[2];c.beginPath();c.arc(x,y,r*.18,0,7);c.fill()};
+   const heart=(c,x,y,s,col)=>{c.fillStyle=col;c.beginPath();c.moveTo(x,y+s*.35);c.bezierCurveTo(x-s*1.1,y-s*.4,x-s*.45,y-s*1.05,x,y-s*.42);c.bezierCurveTo(x+s*.45,y-s*1.05,x+s*1.1,y-s*.4,x,y+s*.35);c.fill()};
+   const star=(c,x,y,r,col)=>{c.fillStyle=col;c.beginPath();for(let i=0;i<8;i++){const a=i*Math.PI/4,rr2=i%2?r*.38:r;c.lineTo(x+Math.cos(a)*rr2,y+Math.sin(a)*rr2)}c.closePath();c.fill()};
+   const glow=(c,x,y,r,col,a)=>{const g=c.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,col);g.addColorStop(1,'rgba(0,0,0,0)');c.globalAlpha=a;c.fillStyle=g;c.beginPath();c.arc(x,y,r,0,7);c.fill();c.globalAlpha=1};
+   const leaf=(c,x,y,a,l,col)=>{c.save();c.translate(x,y);c.rotate(a);c.fillStyle=col;c.beginPath();c.moveTo(0,0);c.quadraticCurveTo(l*.5,-l*.3,l,0);c.quadraticCurveTo(l*.5,l*.3,0,0);c.fill();c.restore()};
+   const motif=(c,W,H,T,phase)=>{const m=T.m;
+    if(phase==='top'){
+     if(m==='toran'||m==='confetti'||m==='marigolds'){c.strokeStyle='#c98a2e';c.lineWidth=4;c.beginPath();c.moveTo(0,40);for(let x=0;x<W;x+=180)c.quadraticCurveTo(x+90,96,x+180,40);c.stroke();
+      for(let x=0;x<=W;x+=180){for(let k=0;k<3;k++)mg(c,x,46+k*34,20-k*2.5,k%2?YEc:ORc);leaf(c,x-6,148,1.9,40,'#6aa864');leaf(c,x+6,148,1.25,40,'#6aa864')}
+      for(let x=90;x<W;x+=180)mg(c,x,74,19,YEc)}
+     if(m==='lights'){c.strokeStyle='#3a2f2a';c.lineWidth=2;c.beginPath();c.moveTo(-20,60);c.quadraticCurveTo(W/2,230,W+20,60);c.stroke();
+      for(let i=0;i<=16;i++){const t=i/16,x=-20+t*(W+40),y=60+(1-(2*t-1)**2)*85;glow(c,x,y+16,54,'rgba(255,214,120,1)',.55);c.fillStyle='#fff3c4';c.beginPath();c.arc(x,y+16,9,0,7);c.fill()}}
+     return}
+    if(m==='petals'||m==='confetti'){for(let i=0;i<(m==='confetti'?70:46);i++){const x=R()*W,y=R()*H;if(y>1120&&y<1740&&x>120&&x<960)continue;c.save();c.translate(x,y);c.rotate(R()*6.28);c.globalAlpha=.85;
+      if(m==='petals'){c.fillStyle=R()<.5?T.acc:'#f9b3c0';c.beginPath();c.ellipse(0,0,10+R()*6,18+R()*8,0,0,7);c.fill()}else{c.fillStyle=['#e8836b','#f5c451','#9d8fd6','#6fa8d6','#e48aa0'][i%5];c.fillRect(-7,-12,14,24)}c.restore();c.globalAlpha=1}}
+    if(m==='marigolds'||m==='toran'){[[60,1240,34],[1020,1280,30],[110,1830,28],[970,1820,34],[40,1560,24],[1046,1600,22]].forEach(([x,y,r],i)=>mg(c,x,y,r,i%2?YEc:ORc))}
+    if(m==='mandala'){const cx=W/2,cy=1270;c.save();c.globalAlpha=.32;c.strokeStyle=T.acc;c.lineWidth=3;[170,230,290].forEach((r,k)=>{c.beginPath();c.arc(cx,cy,r,0,7);c.stroke();const n=12+k*6;for(let i=0;i<n;i++){const a=i/n*6.283;c.save();c.translate(cx+Math.cos(a)*r,cy+Math.sin(a)*r);c.rotate(a);c.beginPath();c.ellipse(0,0,22-k*3,9,0,0,7);c.stroke();c.restore()}});c.restore()}
+    if(m==='leaves'){[[0,1900,-0.9],[W,1900,-2.2]].forEach(([x,y,a0])=>{for(let i=0;i<9;i++){const t=i/8;leaf(c,x+(x?-1:1)*t*170,y-t*520,a0+(i%2?.7:-.7),70,i%2?T.acc:'#88b86f')}})}
+    if(m==='hearts'){for(let i=0;i<22;i++){const x=R()*W,y=1150+R()*760;if(y>1120&&y<1740&&x>120&&x<960)continue;heart(c,x,y,14+R()*16,R()<.5?T.acc:'#f3a6b2')}}
+    if(m==='train'){c.fillStyle='#8a97a6';c.fillRect(0,1868,W,4);c.fillRect(0,1882,W,4);c.fillStyle='#c9ab8f';for(let x=0;x<W;x+=26)c.fillRect(x,1864,9,26);c.save();c.translate(W-60,1790);c.scale(-1.35,1.35);train(c,0,0,T.acc);c.restore()}
+    if(m==='stars'){for(let i=0;i<60;i++){const x=R()*W,y=1180+R()*740;if(y>1120&&y<1740&&x>120&&x<960)continue;star(c,x,y,3+R()*7,'#fff2c4')}c.fillStyle='#fff2c4';c.beginPath();c.arc(930,1170,40,0,7);c.fill();c.fillStyle=T.g[0];c.beginPath();c.arc(948,1160,37,0,7);c.fill()}
+    if(m==='diyas'){[[90,1250],[150,1400],[930,1400],[990,1250]].forEach(([x,y])=>{glow(c,x,y-34,80,'rgba(255,200,90,1)',.6);c.fillStyle='#e2a43a';c.beginPath();c.moveTo(x-40,y);c.quadraticCurveTo(x,y+40,x+40,y);c.closePath();c.fill();c.fillStyle='#c97a1a';c.fillRect(x-40,y-6,80,8);c.fillStyle='#ffd25e';c.beginPath();c.moveTo(x,y-50);c.quadraticCurveTo(x+12,y-22,x,y-10);c.quadraticCurveTo(x-12,y-22,x,y-50);c.fill()})}
+   };
+   async function makeCD(){
+    try{await Promise.all(['600 120px Fredoka','700 60px Kalam','700 30px Nunito'].map(f=>document.fonts.load(f,'Aa 0123 जय')))}catch(e){}
+    const img=await loadImg('couple.jpg');const W=1080,H=1920,PH=1200;
+    const cv=document.createElement('canvas');cv.width=W;cv.height=H;const c=cv.getContext('2d');
+    let g=c.createLinearGradient(0,PH-120,0,H);g.addColorStop(0,T.g[0]);g.addColorStop(1,T.g[1]);c.fillStyle=g;c.fillRect(0,0,W,H);
+    if(img){c.save();c.beginPath();c.rect(0,0,W,PH);c.clip();const s=Math.max(W/img.width,PH/img.height),iw=img.width*s,ih=img.height*s;c.drawImage(img,(W-iw)/2,0,iw,ih);
+     c.globalCompositeOperation='soft-light';c.fillStyle='rgba(255,150,70,.55)';c.fillRect(0,0,W,PH);c.globalCompositeOperation='source-over';
+     c.fillStyle='rgba(255,190,120,.10)';c.fillRect(0,0,W,PH);c.restore()}
+    g=c.createRadialGradient(W/2,PH*.42,PH*.35,W/2,PH*.42,PH*.85);g.addColorStop(0,'rgba(60,20,0,0)');g.addColorStop(1,'rgba(60,20,0,.35)');c.fillStyle=g;c.fillRect(0,0,W,PH);
+    g=c.createLinearGradient(0,0,0,420);g.addColorStop(0,'rgba(40,15,5,.55)');g.addColorStop(1,'rgba(40,15,5,0)');c.fillStyle=g;c.fillRect(0,0,W,420);
+    g=c.createLinearGradient(0,PH-430,0,PH);g.addColorStop(0,T.g[0]+'00');g.addColorStop(1,T.g[0]);c.fillStyle=g;c.fillRect(0,PH-430,W,430);
+    motif(c,W,H,T,'top');motif(c,W,H,T,'bottom');
+    c.textAlign='center';
+    glow(c,W/2,1270,300,T.acc,.28);
+    c.fillStyle=T.ink;c.font='600 '+(N===0?230:330)+'px Fredoka';c.fillText(N===0?'Aaj':String(N),W/2,N===0?1350:1380);
+    c.font='600 70px Fredoka';c.fillText(N===0?'hai shaadi! 🎉':(N===1?'day to go':'days to go'),W/2,1465);
+    c.fillStyle=T.acc;c.font='700 50px Kalam';c.fillText(N===0?'Shubh vivah ki dher saari badhaiyan':T.line,W/2,1540);
+    c.fillStyle=T.ink;c.font='600 54px Fredoka';c.fillText('Mihir & Akshita',W/2,1622);
+    c.font='700 30px Nunito';c.fillText('02 · 02 · 2027  ·  Jalpura, Bhind',W/2,1672);
+    c.globalAlpha=.7;c.font='700 25px Nunito';c.fillText(SITE.replace(/^https?:\/\//,'').replace(/\/(index\.html)?$/,''),W/2,1716);c.globalAlpha=1;
+    const blob=await new Promise(r=>cv.toBlob(r,'image/png'));
+    if(blob){cdFile=new File([blob],'Mihir-Akshita-'+(N===0?'today':N+'-days-to-go')+'.png',{type:'image/png'});if(cdURL)URL.revokeObjectURL(cdURL);cdURL=URL.createObjectURL(blob)}
+    return cdFile}
+   const cdEnsure=()=>cdMaking||(cdMaking=makeCD().catch(()=>null));
+   btns.forEach(b=>b.addEventListener('click',async()=>{
+    if(cdFile&&canShareFile(cdFile)){copyMsg(CDMSG);if(await doShare(cdFile,CDMSG))return;openModal(cdURL,cdFile,CDMSG);return}
+    b.disabled=true;const t=b.textContent;b.textContent='Preparing…';await cdEnsure();b.textContent=t;b.disabled=false;
+    if(cdFile)openModal(cdURL,cdFile,CDMSG)}));
+   const pre2=()=>setTimeout(cdEnsure,2600);if(document.readyState==='complete')pre2();else addEventListener('load',pre2);
+  }
+ }
  const pre=()=>setTimeout(ensure,1800);if(document.readyState==='complete')pre();else addEventListener('load',pre);
 }
 
