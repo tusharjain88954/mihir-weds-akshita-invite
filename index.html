@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mihir weds Akshita</title>
-<script>(function(){var VER='20261221233936';if(location.protocol.indexOf('http')!==0)return;function chk(){try{fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(v){v=(v||'').trim();if(!v||v===VER)return;var u=new URL(location.href);if(u.searchParams.get('v')===v)return;u.searchParams.set('v',v);location.replace(u.toString())}).catch(function(){})}catch(e){}}chk();document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()})})();</script>
+<script>(function(){var VER='20261221235253';if(location.protocol.indexOf('http')!==0)return;function chk(){try{fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(v){v=(v||'').trim();if(!v||v===VER)return;var u=new URL(location.href);if(u.searchParams.get('v')===v)return;u.searchParams.set('v',v);location.replace(u.toString())}).catch(function(){})}catch(e){}}chk();document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()})})();</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700&family=Kalam:wght@400;700&family=Noto+Sans+Kannada:wght@600&display=swap" rel="stylesheet">
 <style>
@@ -605,7 +605,7 @@ const ST=[
 document.getElementById('stns').innerHTML=ST.map(d=>`<div class="board2 rv">${d.b}<small class="hi">${d.h}</small></div><div>${d.ev.map(e=>`<article class="stn rv${e[7]?' star':''}" style="--c:${e[4]}"><div class="sc">${scene(e[3])}</div><div class="tm">${e[0]}</div><h3>${e[1]}<span class="hi">${e[2]}</span></h3><p>${e[5]}</p>${e[6]?`<span class="dc">${e[6]}</span>`:''}</article>`).join('')}</div>`).join('');
 
 {const L=1800,T0=performance.now();const pt=()=>{const t=(performance.now()-T0)%(7*L+3000),done=t>=7*L,n=done?7:Math.floor(t/L)+1;document.querySelectorAll('.sc .pc').forEach(g=>{g.querySelector('.pn').textContent=done?'✓':n;g.classList.toggle('done',done)});document.querySelectorAll('.sc .pdone').forEach(e=>e.style.opacity=done?1:0)};pt();setInterval(pt,150)}
-const RULES=['Haldi mein lavender compulsory hai. Peela pehenke aaye toh haldi aap par hi lag jayegi.','Baraat mein jo nahi nachega, uski photo "serious fufa ji" album mein jayegi.','Buffet mein refill unlimited hai. Sharm limited rakhiye.','Bengaluru wale traffic ka bahana nahi chalega. Jalpura mein sirf baraat ka jam lagta hai.','Etawah wale sher ki tarah entry karenge, aur vidai pe sabse pehle roenge.','Vidai subah 5 baje hai. Jo so gaya, uski train chhoot gayi.'];
+const RULES=['Haldi mein lavender compulsory hai. Peela pehenke aaye toh haldi aap par hi lag jayegi.','Baraat ka time 12 baje hai, Indian Standard Time wala 12 nahi.','Dulhe ke dost dance floor ke TC hain. Bina naache kisi ka ticket confirm nahi hoga.','Buffet mein refill unlimited hai. Sharm limited rakhiye.','Jain thali mein pyaaz dhoondhne walon ko extra gulab jamun ki saza milegi.','Etawah wale sher ki tarah entry karenge, aur vidai pe sabse pehle roenge.','Vidai subah 5 baje hai. Jo so gaya, uski train chhoot gayi.'];
 document.getElementById('rules').innerHTML=RULES.map((r,i)=>`<li><b>${i+1}</b><span>${r}</span></li>`).join('');
 
 const qs=new URLSearchParams(location.search);
